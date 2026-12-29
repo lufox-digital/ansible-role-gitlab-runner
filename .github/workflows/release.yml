@@ -10,5 +10,9 @@ permissions: {}
 jobs:
   release:
     uses: lufox-digital/.github/.github/workflows/ansible-galaxy-release.yml@main
+    permissions:
+      contents: write
+    with:
+      create-github-release: true
     secrets:
       galaxy_api_key: ${{ secrets.GALAXY_API_KEY }}
